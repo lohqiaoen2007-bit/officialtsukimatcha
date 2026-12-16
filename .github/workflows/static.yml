@@ -1,6 +1,5 @@
 
-
-name: Deploy Tsuki Matcha Website
+name: Publish Tsuki Matcha Website
 
 on:
   push:
@@ -13,16 +12,17 @@ permissions:
   contents: write
 
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy website to GitHub Pages
+      - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./tsukimatchawebsite
           publish_branch: gh-pages
+          force_orphan: true
